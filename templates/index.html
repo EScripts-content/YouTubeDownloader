@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>YouTube Downloader</h1>
+            <button id="btnHistory" class="icon-btn" title="Historial">🕐</button>
+        </header>
+
+        <main>
+            <!-- URLs -->
+            <section class="input-section">
+                <label for="urls">URL de YouTube</label>
+                <textarea id="urls" rows="2" placeholder="https://www.youtube.com/watch?v=... (una por linea, max 7)"></textarea>
+                <div class="input-row">
+                    <button id="btnAnalyze" class="btn-primary">Analizar</button>
+                    <div id="urlTabs" class="url-tabs hidden"></div>
+                </div>
+            </section>
+
+            <!-- Error -->
+            <div id="errorMessage" class="error-message hidden">
+                <span id="errorText"></span>
+            </div>
+
+            <!-- Video Info -->
+            <section id="infoSection" class="info-section hidden">
+                <div class="video-card">
+                    <img id="thumb" src="" alt="Miniatura">
+                    <div class="video-meta">
+                        <h2 id="vTitle">Titulo</h2>
+                        <p id="vChannel">Canal</p>
+                        <p id="vDuration">Duracion</p>
+                        <p id="vDate">Fecha</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download Options -->
+            <section id="optionsSection" class="options-section hidden">
+                <div class="mode-selector">
+                    <label class="radio-label active" data-mode="video_audio">
+                        <input type="radio" name="mode" value="video_audio" checked>
+                        <span>Video + Audio</span>
+                    </label>
+                    <label class="radio-label" data-mode="video_only">
+                        <input type="radio" name="mode" value="video_only">
+                        <span>Solo Video</span>
+                    </label>
+                    <label class="radio-label" data-mode="audio_only">
+                        <input type="radio" name="mode" value="audio_only">
+                        <span>Solo Audio</span>
+                    </label>
+                </div>
+
+                <div class="row-2col">
+                    <div class="format-row">
+                        <label for="formatSelect">Formato</label>
+                        <select id="formatSelect"></select>
+                    </div>
+                    <div id="audioExtRow" class="format-row hidden">
+                        <label for="audioExt">Codec</label>
+                        <select id="audioExt">
+                            <option value="mp3">MP3</option>
+                            <option value="m4a">M4A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <small id="ffmpegNotice" class="hidden">FFmpeg no detectado. Se descargara el formato original de audio.</small>
+
+                <div class="row-2col action-row">
+                    <div class="folder-row">
+                        <label for="folderPath">Carpeta</label>
+                        <div class="folder-input-group">
+                            <input type="text" id="folderPath" readonly>
+                            <button id="btnFolder" class="btn-secondary" title="Cambiar carpeta">📁</button>
+                        </div>
+                    </div>
+                    <button id="btnDownload" class="btn-primary btn-download">
+                        <span class="btn-label">Descargar</span>
+                    </button>
+                </div>
+
+                <!-- Progress -->
+                <div id="progressSection" class="progress-section hidden">
+                    <div class="progress-bar-bg">
+                        <div id="progressBar" class="progress-bar-fill" style="width:0%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="progressText">0%</span>
+                        <span id="progressMessage">Iniciando...</span>
+                        <span id="speedText">0 KB/s</span>
+                        <span id="etaText">--</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span id="updateStatus" class="update-status"></span>
+        </footer>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Historial de descargas</h3>
+                <button id="btnCloseHistory" class="close-btn">&times;</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <p class="empty">No hay descargas recientes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Modal -->
+    <div id="updateModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Actualizar YouTube Downloader</h3>
+                <button id="btnCloseUpdate" class="close-btn">&times;</button>
+            </div>
+            <div id="updateInfo" class="update-info"></div>
+            <div class="update-actions">
+                <button id="btnDoUpdate" class="btn-primary">Actualizar ahora</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
