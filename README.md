@@ -72,3 +72,10 @@ El .exe queda en `dist/YouTubeDownloader.exe`.
 ## Licencia
 
 Uso personal. No distribuir con fines comerciales.
+
+---
+
+## Donar
+
+Si te fue util, puedes invitarme un cafe:
+👉 [paypal.me/ESpayments](https://paypal.me/ESpayments)
